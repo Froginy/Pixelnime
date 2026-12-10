@@ -39,6 +39,12 @@ yarn-error.log
 /opencode.json
 /opencode.jsonc
 
-# Lock local de Bun : package-lock.json reste le fichier versionné, pour que l'installation marche aussi avec npm seul
+# Fichiers locaux de pnpm, Yarn et Bun : package-lock.json reste le seul fichier de verrouillage versionné,
+# pour que l'installation marche avec n'importe quel gestionnaire (voir php artisan pixelnime:install-front)
 bun.lock
 bun.lockb
+pnpm-lock.yaml
+yarn.lock
+.yarnrc.yml
+.yarn/
+.pnp.*

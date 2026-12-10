@@ -17,7 +17,7 @@ Application **Laravel 13**, **Livewire 4** et **Tailwind CSS 4**. Les personnage
 | PHP | 8.3 ou plus, avec les extensions `gd` et `pdo_sqlite` | `php -v` et `php -m` |
 | Composer | 2.x | `composer -V` |
 | Node.js | 22.18 ou plus (ou 24.11 ou plus) | `node -v` |
-| npm **ou** Bun | npm est fourni avec Node.js ; [Bun](https://bun.sh) est facultatif | `npm -v` ou `bun -v` |
+| Un gestionnaire de paquets JS | npm (fourni avec Node.js), ou au choix pnpm, Yarn ou Bun | `npm -v` |
 | Git | | `git --version` |
 
 Il faut aussi une **connexion internet** pendant l'installation, pour télécharger les personnages depuis AniList.
@@ -39,7 +39,7 @@ composer run setup
 1. installe les dépendances PHP (`composer install`) ;
 2. crée le fichier `.env` à partir de `.env.example` ;
 3. génère la clé de l'application ;
-4. **demande s'il faut utiliser npm ou Bun**, puis installe les dépendances JS et compile le CSS et le JS (`install` puis `run build`). La question n'est posée que si les deux sont installés : sinon, celui qui est présent est utilisé ;
+4. **détecte Node.js et les gestionnaires de paquets installés** (npm, pnpm, Yarn, Bun) et affiche leurs versions, **demande lequel utiliser** s'il y en a plusieurs, puis installe les dépendances JS et compile le CSS et le JS (`install` puis `run build`). Il s'arrête avec un message clair si Node.js manque ou est trop ancien ;
 5. crée la base SQLite (`database/database.sqlite`) et ses tables ;
 6. crée le lien `public/storage`, qui sert les couvertures des animes ;
 7. **importe un jeu de personnages depuis AniList** (environ 300 personnages sur une trentaine d'animes, en 2 à 3 minutes).
@@ -163,9 +163,9 @@ composer run dev
 
 Lance en même temps le serveur, Vite (le CSS et le JS se rechargent à chaque modification), la file d'attente et les logs.
 
-> `composer run dev` utilise le gestionnaire choisi pendant l'installation : Bun si un fichier `bun.lock` est présent, npm sinon. Pour changer d'avis, relancer `php artisan pixelnime:install-front` (ou directement `php artisan pixelnime:install-front --with=bun`, sans question).
+> `composer run dev` utilise le gestionnaire choisi pendant l'installation : Laravel le reconnaît grâce à son fichier de verrouillage (`pnpm-lock.yaml`, `yarn.lock`, `bun.lock`), et utilise npm s'il n'y en a aucun. Pour changer de gestionnaire, relancer `php artisan pixelnime:install-front`, ou `php artisan pixelnime:install-front --with=pnpm` (`npm`, `yarn`, `bun`) pour ne pas avoir de question.
 >
-> Le fichier de verrouillage versionné est `package-lock.json` (Bun en crée un `bun.lock` local, ignoré par Git). Pour ajouter une dépendance JS, utiliser `npm install <paquet>` afin de le garder à jour.
+> Le seul fichier de verrouillage versionné est `package-lock.json` : ceux de pnpm, Yarn et Bun restent locaux et sont ignorés par Git. Pour ajouter une dépendance JS, utiliser `npm install <paquet>` afin de le garder à jour.
 
 ### Tests
 

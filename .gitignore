@@ -38,3 +38,13 @@ yarn-error.log
 /boost.json
 /opencode.json
 /opencode.jsonc
+
+# Fichiers locaux de pnpm, Yarn et Bun : package-lock.json reste le seul fichier de verrouillage versionné,
+# pour que l'installation marche avec n'importe quel gestionnaire (voir php artisan pixelnime:install-front)
+bun.lock
+bun.lockb
+pnpm-lock.yaml
+yarn.lock
+.yarnrc.yml
+.yarn/
+.pnp.*

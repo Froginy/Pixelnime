@@ -17,7 +17,7 @@ Application **Laravel 13**, **Livewire 4** et **Tailwind CSS 4**. Les personnage
 | PHP | 8.3 ou plus, avec les extensions `gd` et `pdo_sqlite` | `php -v` et `php -m` |
 | Composer | 2.x | `composer -V` |
 | Node.js | 22.18 ou plus (ou 24.11 ou plus) | `node -v` |
-| npm | fourni avec Node.js | `npm -v` |
+| Un gestionnaire de paquets JS | npm (fourni avec Node.js), ou au choix pnpm, Yarn ou Bun | `npm -v` |
 | Git | | `git --version` |
 
 Il faut aussi une **connexion internet** pendant l'installation, pour télécharger les personnages depuis AniList.
@@ -39,10 +39,10 @@ composer run setup
 1. installe les dépendances PHP (`composer install`) ;
 2. crée le fichier `.env` à partir de `.env.example` ;
 3. génère la clé de l'application ;
-4. crée la base SQLite (`database/database.sqlite`) et ses tables ;
-5. crée le lien `public/storage`, qui sert les couvertures des animes ;
-6. **importe un jeu de personnages depuis AniList** (environ 300 personnages sur une trentaine d'animes, en 2 à 3 minutes) ;
-7. installe les dépendances JS et compile le CSS et le JS (`npm install` puis `npm run build`).
+4. **détecte Node.js et les gestionnaires de paquets installés** (npm, pnpm, Yarn, Bun) et affiche leurs versions, **demande lequel utiliser** s'il y en a plusieurs, puis installe les dépendances JS et compile le CSS et le JS (`install` puis `run build`). Il s'arrête avec un message clair si Node.js manque ou est trop ancien ;
+5. crée la base SQLite (`database/database.sqlite`) et ses tables ;
+6. crée le lien `public/storage`, qui sert les couvertures des animes ;
+7. **importe un jeu de personnages depuis AniList** (environ 300 personnages sur une trentaine d'animes, en 2 à 3 minutes).
 
 > La base de données, les images et le fichier `.env` ne sont pas versionnés : toute personne qui clone le projet doit lancer cette étape.
 
@@ -61,7 +61,7 @@ Puis ouvrir **http://localhost:8000**. Le site est jouable tout de suite.
 | `ext-gd` ou `pdo_sqlite` manquant pendant `composer install` | Activer l'extension dans le `php.ini` (ligne `extension=gd` ou `extension=pdo_sqlite`), puis relancer `composer run setup`. |
 | L'import s'arrête sur une erreur réseau ou « Too Many Requests » | AniList limite le nombre de requêtes. Attendre une minute, puis relancer `php artisan pixelnime:import --quick`. Les personnages déjà importés sont conservés. |
 | La page affiche « Aucun personnage n'est encore importé » | L'import n'a pas eu lieu : lancer `php artisan pixelnime:import --quick`. |
-| Erreur « Unable to locate file in Vite manifest » | Les assets ne sont pas compilés : lancer `npm run build`. |
+| Erreur « Unable to locate file in Vite manifest » | Les assets ne sont pas compilés : lancer `php artisan pixelnime:install-front`. |
 | Le port 8000 est déjà utilisé | `php artisan serve --port=8080`, puis ouvrir http://localhost:8080. |
 
 ---
@@ -161,7 +161,11 @@ La commande peut être relancée sans risque : elle met à jour les personnages 
 composer run dev
 ```
 
-Lance en même temps le serveur, Vite (le CSS et le JS se rechargent à chaque modification), la file d'attente et les logs. Le projet contient un `bun.lock`, donc Laravel lance Vite avec [Bun](https://bun.sh). Sans Bun, lancer plutôt `php artisan serve` et `npm run dev` dans deux terminaux.
+Lance en même temps le serveur, Vite (le CSS et le JS se rechargent à chaque modification), la file d'attente et les logs.
+
+> `composer run dev` utilise le gestionnaire choisi pendant l'installation : Laravel le reconnaît grâce à son fichier de verrouillage (`pnpm-lock.yaml`, `yarn.lock`, `bun.lock`), et utilise npm s'il n'y en a aucun. Pour changer de gestionnaire, relancer `php artisan pixelnime:install-front`, ou `php artisan pixelnime:install-front --with=pnpm` (`npm`, `yarn`, `bun`) pour ne pas avoir de question.
+>
+> Le seul fichier de verrouillage versionné est `package-lock.json` : ceux de pnpm, Yarn et Bun restent locaux et sont ignorés par Git. Pour ajouter une dépendance JS, utiliser `npm install <paquet>` afin de le garder à jour.
 
 ### Tests
 
@@ -176,7 +180,6 @@ Si quelqu'un a ajouté des migrations ou des dépendances :
 
 ```bash
 composer install
-npm install
 php artisan migrate
-npm run build
+php artisan pixelnime:install-front
 ```

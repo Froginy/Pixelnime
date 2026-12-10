@@ -161,7 +161,9 @@ La commande peut être relancée sans risque : elle met à jour les personnages 
 composer run dev
 ```
 
-Lance en même temps le serveur, Vite (le CSS et le JS se rechargent à chaque modification), la file d'attente et les logs. Le projet contient un `bun.lock`, donc Laravel lance Vite avec [Bun](https://bun.sh). Sans Bun, lancer plutôt `php artisan serve` et `npm run dev` dans deux terminaux.
+Lance en même temps le serveur, Vite (le CSS et le JS se rechargent à chaque modification), la file d'attente et les logs.
+
+> Le projet utilise **npm**, fourni avec Node.js : aucun autre gestionnaire de paquets (Bun, pnpm, Yarn) n'est nécessaire. Pour ajouter une dépendance JS, utiliser `npm install <paquet>` afin que `package-lock.json` reste le seul fichier de verrouillage.
 
 ### Tests
 

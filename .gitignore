@@ -38,3 +38,7 @@ yarn-error.log
 /boost.json
 /opencode.json
 /opencode.jsonc
+
+# Le projet utilise npm (package-lock.json) pour que chacun puisse l'installer avec Node.js seul
+bun.lock
+bun.lockb

@@ -39,6 +39,6 @@ yarn-error.log
 /opencode.json
 /opencode.jsonc
 
-# Le projet utilise npm (package-lock.json) pour que chacun puisse l'installer avec Node.js seul
+# Lock local de Bun : package-lock.json reste le fichier versionné, pour que l'installation marche aussi avec npm seul
 bun.lock
 bun.lockb
